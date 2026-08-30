@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACCOUNT FUNDS - Complete Platform</title>
+    <style>
+        /* ================================================================
+                   RESET & BASE (Original Site Ka Exact Look)
+                   ================================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: #16213e;
+            padding: 40px 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            min-height: 500px;
+            transition: all 0.3s ease;
+        }
+
+        /* ===== HEADER (Bilkul Original Jaisa) ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .header h1 span {
+            color: #f5a623;
+        }
+
+        .header .tag {
+            background: #f5a623;
+            color: #1a1a2e;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== PAGES (Hide/Show) ===== */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== FORM ELEMENTS (Original Style) ===== */
+        .page-title {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #c4c4c4;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 6px;
+            border: 1px solid #2a3a5e;
+            background: #0f1a30;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #f5a623;
+            box-shadow: 0 0 0 2px rgba(245, 166, 35, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: #6a7a9a;
+        }
+
+        .form-group select option {
+            background: #16213e;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #f5a623;
+            color: #1a1a2e;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 4px;
+        }
+
+        .btn-primary:hover {
+            background: #ffb83d;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #2a3a5e;
+            border-radius: 6px;
+            background: transparent;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #f5a623;
+        }
+
+        .btn-danger {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #dc3545;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        /* ===== SWITCH LINKS ===== */
+        .switch-link {
+            text-align: center;
+            margin-top: 18px;
+            color: #8a9ab0;
+            font-size: 14px;
+        }
+
+        .switch-link a {
+            color: #f5a623;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .switch-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== DASHBOARD CARDS ===== */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 15px 0 20px 0;
+        }
+
+        .dash-card {
+            background: #0f1a30;
+            padding: 16px 12px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #2a3a5e;
+        }
+
+        .dash-card .number {
+            color: #f5a623;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .dash-card .label {
+            color: #8a9ab0;
+            font-size: 12px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .dash-card .number.green {
+            color: #28a745;
+        }
+
+        .dash-card .number.blue {
+            color: #17a2b8;
+        }
+
+        /* ===== NAV BUTTONS (Dashboard ke andar) ===== */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .nav-grid .btn-primary {
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        /* ===== BACK LINK ===== */
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #8a9ab0;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            color: #f5a623;
+        }
+
+        .back-link::before {
+            content: "← ";
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 15px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .dash-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER (Bilkul Original Jaisa) ===== -->
+        <div class="header">
+            <h1>ACCOUNT <span>FUNDS</span></h1>
+            <div class="tag">⚡ LIVE ACTIVATION</div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PAGE 1: REGISTER (Original) -->
+        <!-- ================================================================ -->
+        <div id="registerPage" class="page active">
+            <div class="page-title">Create Your Account</div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="regEmail" placeholder="Enter your email" />
+            </div>
+            <div class="form-group">
+                <label>Create Username</label>
+                <input type="text" id="regUsername" placeholder="Choose a username" />
+            </div>
+            <div class="form-group">
+                <label>Create Password</label>
+                <input type="password" id="regPassword" placeholder="Min 6 characters" />
+            </div>
+
+            <button class="btn-primary" id="registerBtn">Register</button>
+
+            <div class="switch-link">
+                Already have an account? <a id="gotoLoginFromRegister">Login</a>
+            </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PAGE 2: LOGIN (Original) -->
+        <!-- ================================================================ -->
+        <div id="loginPage" class="page">
+            <div class="page-title">Login to Your Account</div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="loginUsername" placeholder="Enter your username" />
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" />
+            </div>
+
+            <button class="btn-primary" id="loginBtn">Login</button>
+
+            <div class="switch-link">
+                Don't have an account? <a id="gotoRegisterFromLogin">Register</a>
+            </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PAGE 3: DASHBOARD (Naya) -->
+        <!-- ================================================================ -->
+        <div id="dashboardPage" class="page">
+            <div class="page-title" style="display: flex; justify-content: space-between; align-items: center;">
+                <span>📊 Dashboard</span>
+                <span style="font-size: 14px; color: #f5a623;" id="dashUser">@user</span>
+            </div>
+
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <span class="number" id="dashBalance">$2,450</span>
+                    <span class="label">💰 Balance</span>
+                </div>
+                <div class="dash-card">
+                    <span class="number green" id="dashEarnings">$124.50</span>
+                    <span class="label">📈 Today's Earnings</span>
+                </div>
+                <div class="dash-card">
+                    <span class="number blue" id="dashReferrals">12</span>
+                    <span class="label">👥 Referrals</span>
+                </div>
+                <div class="dash-card">
+                    <span class="number" id="dashStatus">Active</span>
+                    <span class="label">⚡ Status</span>
+                </div>
+            </div>
+
+            <div class="nav-grid">
+                <button class="btn-primary" id="gotoPayment">💳 Payment</button>
+                <button class="btn-primary" id="gotoAccount">👤 Account</button>
+            </div>
+
+            <button class="btn-secondary" id="logoutBtn">🚪 Logout</button>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PAGE 4: ACCOUNT DETAILS (Naya) -->
+        <!-- ================================================================ -->
+        <div id="accountPage" class="page">
+            <div class="page-title">👤 Account Details</div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="accUsername" disabled />
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="accEmail" disabled />
+            </div>
+            <div class="form-group">
+                <label>Member Since</label>
+                <input type="text" id="accSince" disabled />
+            </div>
+            <div class="form-group">
+                <label>Account Status</label>
+                <input type="text" id="accStatus" value="🟢 Active" disabled style="color: #28a745;" />
+            </div>
+
+            <button class="btn-danger" id="deleteAccountBtn">🗑️ Delete Account</button>
+            <div class="back-link" id="backFromAccount">Back to Dashboard</div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PAGE 5: PAYMENT (Naya) -->
+        <!-- ================================================================ -->
+        <div id="paymentPage" class="page">
+            <div class="page-title">💳 Payment Method</div>
+
+            <div class="form-group">
+                <label>Select Payment Method</label>
+                <select id="paymentMethod">
+                    <option value="bank">🏦 Bank Transfer</option>
+                    <option value="card">💳 Credit/Debit Card</option>
+                    <option value="upi">📱 UPI</option>
+                    <option value="crypto">₿ Cryptocurrency</option>
+                </select>
+            </div>
+
+            <div id="bankDetails">
+                <div class="form-group">
+                    <label>Bank Name</label>
+                    <input type="text" placeholder="Enter bank name" />
+                </div>
+                <div class="form-group">
+                    <label>Account Number</label>
+                    <input type="text" placeholder="Enter account number" />
+                </div>
+                <div class="form-group">
+                    <label>IFSC Code</label>
+                    <input type="text" placeholder="Enter IFSC code" />
+                </div>
+            </div>
+
+            <div id="cardDetails" style="display: none;">
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="1234 5678 9012 3456" />
+                </div>
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <div style="flex:1;">
+                        <label>Expiry</label>
+                        <input type="text" placeholder="MM/YY" />
+                    </div>
+                    <div style="flex:1;">
+                        <label>CVV</label>
+                        <input type="password" placeholder="***" maxlength="4" />
+                    </div>
+                </div>
+            </div>
+
+            <div id="upiDetails" style="display: none;">
+                <div class="form-group">
+                    <label>UPI ID</label>
+                    <input type="text" placeholder="example@upi" />
+                </div>
+            </div>
+
+            <div id="cryptoDetails" style="display: none;">
+                <div class="form-group">
+                    <label>Wallet Address</label>
+                    <input type="text" placeholder="Enter wallet address" />
+                </div>
+            </div>
+
+            <button class="btn-primary" id="savePaymentBtn">💾 Save Payment Method</button>
+            <div class="back-link" id="backFromPayment">Back to Dashboard</div>
+        </div>
+
+    </div>
+
+    <script>
+        // ================================================================
+        // 1. PAGE SWITCHING (Original Behavior)
+        // ================================================================
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Register ↔ Login
+        document.getElementById('gotoLoginFromRegister').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('loginPage');
+        });
+
+        document.getElementById('gotoRegisterFromLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('registerPage');
+        });
+
+        // Dashboard → Payment / Account
+        document.getElementById('gotoPayment').addEventListener('click', function() {
+            showPage('paymentPage');
+        });
+
+        document.getElementById('gotoAccount').addEventListener('click', function() {
+            showPage('accountPage');
+        });
+
+        // Back to Dashboard
+        document.getElementById('backFromAccount').addEventListener('click', function() {
+            showPage('dashboardPage');
+        });
+
+        document.getElementById('backFromPayment').addEventListener('click', function() {
+            showPage('dashboardPage');
+        });
+
+        // ================================================================
+        // 2. REGISTER
+        // ================================================================
+        document.getElementById('registerBtn').addEventListener('click', function() {
+            const email = document.getElementById('regEmail').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+
+            if (!email || !username || !password) {
+                alert('⚠️ Please fill all fields!');
+                return;
+            }
+            if (password.length < 6) {
+                alert('⚠️ Password must be at least 6 characters!');
+                return;
+            }
+
+            // Save data
+            localStorage.setItem('regUser', username);
+            localStorage.setItem('regEmail', email);
+            localStorage.setItem('regPass', password);
+            localStorage.setItem('regSince', new Date().toLocaleDateString());
+
+            alert('✅ Registration successful! Please login.');
+            showPage('loginPage');
+            document.getElementById('loginUsername').value = username;
+            document.getElementById('loginPassword').value = '';
+        });
+
+        // ================================================================
+        // 3. LOGIN → DASHBOARD
+        // ================================================================
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            const savedUser = localStorage.getItem('regUser');
+            const savedPass = localStorage.getItem('regPass');
+
+            if (!username || !password) {
+                alert('⚠️ Please fill username and password!');
+                return;
+            }
+
+            if (username === savedUser && password === savedPass) {
+                // Update dashboard with user data
+                document.getElementById('dashUser').textContent = '@' + username;
+                document.getElementById('accUsername').value = username;
+                document.getElementById('accEmail').value = localStorage.getItem('regEmail') || 'user@example.com';
+                document.getElementById('accSince').value = localStorage.getItem('regSince') || '2026-08-30';
+
+                showPage('dashboardPage');
+            } else {
+                alert('❌ Invalid username or password!');
+            }
+        });
+
+        // ================================================================
+        // 4. LOGOUT
+        // ================================================================
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            showPage('loginPage');
+            document.getElementById('loginPassword').value = '';
+        });
+
+        // ================================================================
+        // 5. DELETE ACCOUNT
+        // ================================================================
+        document.getElementById('deleteAccountBtn').addEventL
