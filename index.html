@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACCOUNT FUNDS - Replica</title>
+    <style>
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* ----- HEADER ----- */
+        .brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .brand h1 span {
+            color: #fbbf24;
+        }
+
+        .brand .tag {
+            display: inline-block;
+            background: #fbbf24;
+            color: #1a1a2e;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            margin-top: 6px;
+            text-transform: uppercase;
+        }
+
+        /* ----- PAGES (hide/show) ----- */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ----- FORMS ----- */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            border-color: #fbbf24;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+        }
+
+        /* ----- BUTTONS ----- */
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #fbbf24;
+            color: #1a1a2e;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+        }
+
+        .btn-primary:hover {
+            background: #fcd34d;
+            transform: scale(1.01);
+            box-shadow: 0 8px 25px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* ----- LINKS (switch between pages) ----- */
+        .switch-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .switch-link a {
+            color: #fbbf24;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .switch-link a:hover {
+            text-decoration: underline;
+            color: #fcd34d;
+        }
+
+        /* ----- DASHBOARD (dummy) ----- */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .dashboard-header h2 {
+            color: #ffffff;
+            font-size: 20px;
+        }
+
+        .dashboard-header .user-badge {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-card .label {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .dashboard-card .value {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .dashboard-card .value.gold {
+            color: #fbbf24;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+            padding: 8px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #94a3b8;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            color: #fbbf24;
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 16px;
+            }
+            .brand h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ======== BRAND HEADER ======== -->
+        <div class="brand">
+            <h1>ACCOUNT <span>FUNDS</span></h1>
+            <div class="tag">⚡ LIVE ACTIVATION</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 1: REGISTER -->
+        <!-- ============================================================ -->
+        <div id="registerPage" class="page active">
+            <h3 style="color: #ffffff; font-size: 18px; margin-bottom: 18px; text-align: center;">
+                Create Your Account
+            </h3>
+
+            <div class="form-group">
+                <label>📧 Email Address</label>
+                <input type="email" id="regEmail" placeholder="your@email.com" />
+            </div>
+
+            <div class="form-group">
+                <label>👤 Create Username</label>
+                <input type="text" id="regUsername" placeholder="Choose username" />
+            </div>
+
+            <div class="form-group">
+                <label>🔒 Create Password</label>
+                <input type="password" id="regPassword" placeholder="Min 6 characters" />
+            </div>
+
+            <button class="btn-primary" id="registerBtn">Register</button>
+
+            <div class="switch-link">
+                Already have an account? <a id="gotoLoginFromRegister">Login</a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 2: LOGIN -->
+        <!-- ============================================================ -->
+        <div id="loginPage" class="page">
+            <h3 style="color: #ffffff; font-size: 18px; margin-bottom: 18px; text-align: center;">
+                Login to Your Account
+            </h3>
+
+            <div class="form-group">
+                <label>👤 Username</label>
+                <input type="text" id="loginUsername" placeholder="Enter username" />
+            </div>
+
+            <div class="form-group">
+                <label>🔒 Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" />
+            </div>
+
+            <button class="btn-primary" id="loginBtn">Login</button>
+
+            <div class="switch-link">
+                Don't have an account? <a id="gotoRegisterFromLogin">Register</a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 3: DASHBOARD (dummy) -->
+        <!-- ============================================================ -->
+        <div id="dashboardPage" class="page">
+            <div class="dashboard-header">
+                <h2>📊 Dashboard</h2>
+                <span class="user-badge" id="dashUser">@user</span>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="label">💰 Account Balance</span>
+                <span class="value gold">$ 2,450.00</span>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="label">📈 Today's Earnings</span>
+                <span class="value">$ 124.50</span>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="label">👥 Referrals</span>
+                <span class="value">12</span>
+            </div>
+
+            <!-- Payment & Account Details (dummy links) -->
+            <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                <button class="btn-primary" style="flex:1; padding: 10px; font-size:14px;" id="gotoPaymentDummy">💳 Payment</button>
+                <button class="btn-primary" style="flex:1; padding: 10px; font-size:14px; background: #4f46e5;" id="gotoAccountDummy">👤 Account</button>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+
+            <div class="back-link" id="backFromDashboard">← Back</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 4: PAYMENT (dummy) -->
+        <!-- ============================================================ -->
+        <div id="paymentPage" class="page">
+            <h3 style="color: #ffffff; font-size: 18px; margin-bottom: 8px;">💳 Payment</h3>
+            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 20px;">Complete your payment details</p>
+
+            <div class="form-group">
+                <label>💵 Amount</label>
+                <input type="text" placeholder="$ 100.00" />
+            </div>
+            <div class="form-group">
+                <label>🏦 Card Number</label>
+                <input type="text" placeholder="1234 5678 9012 3456" />
+            </div>
+            <div class="form-group" style="display: flex; gap: 10px;">
+                <div style="flex:1;">
+                    <label>📅 Expiry</label>
+                    <input type="text" placeholder="MM/YY" />
+                </div>
+                <div style="flex:1;">
+                    <label>🔐 CVV</label>
+                    <input type="text" placeholder="123" />
+                </div>
+            </div>
+
+            <button class="btn-primary">Pay Now</button>
+            <div class="back-link" id="backFromPayment">← Back to Dashboard</div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- PAGE 5: ACCOUNT DETAILS (dummy) -->
+        <!-- ============================================================ -->
+        <div id="accountPage" class="page">
+            <h3 style="color: #ffffff; font-size: 18px; margin-bottom: 8px;">👤 Account Details</h3>
+            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 20px;">Your profile information</p>
+
+            <div class="dashboard-card">
+                <span class="label">Username</span>
+                <span class="value" id="accUsername">@user</span>
+            </div>
+            <div class="dashboard-card">
+                <span class="label">📧 Email</span>
+                <span class="value" id="accEmail">user@example.com</span>
+            </div>
+            <div class="dashboard-card">
+                <span class="label">📅 Member Since</span>
+                <span class="value">2026-08-30</span>
+            </div>
+
+            <button class="btn-primary" style="background: #ef4444; margin-top: 10px;" id="deleteAccountDummy">Delete Account</button>
+            <div class="back-link" id="backFromAccount">← Back to Dashboard</div>
+        </div>
+
+    </div>
+
+    <script>
+        // ================================================================
+        // 1. PAGE NAVIGATION (switch between pages)
+        // ================================================================
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Register → Login
+        document.getElementById('gotoLoginFromRegister').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('loginPage');
+        });
+
+        // Login → Register
+        document.getElementById('gotoRegisterFromLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('registerPage');
+        });
+
+        // ================================================================
+        // 2. REGISTER BUTTON
+        // ================================================================
+        document.getElementById('registerBtn').addEventListener('click', function() {
+            const email = document.getElementById('regEmail').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+
+            if (!email || !username || !password) {
+                alert('⚠️ Please fill all fields!');
+                return;
+            }
+            if (password.length < 6) {
+                alert('⚠️ Password must be at least 6 characters!');
+                return;
+            }
+
+            // Save to localStorage (dummy)
+            localStorage.setItem('regUser', username);
+            localStorage.setItem('regEmail', email);
+            localStorage.setItem('regPass', password);
+
+            alert('✅ Registration successful! Please login.');
+            showPage('loginPage');
+
+            // Auto-fill login form
+            document.getElementById('loginUsername').value = username;
+            document.getElementById('loginPassword').value = '';
+        });
+
+        // ================================================================
+        // 3. LOGIN BUTTON
+        // ================================================================
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            const savedUser = localStorage.getItem('regUser');
+            const savedPass = localStorage.getItem('regPass');
+
+            if (!username || !password) {
+                alert('⚠️ Please fill username and password!');
+                return;
+            }
+
+            // Check credentials (dummy check)
+            if (username === savedUser && password === savedPass) {
+                // Show dashboard
+                document.getElementById('dashUser').textContent = '@' + username;
+                document.getElementById('accUsername').textContent = '@' + username;
+                document.getElementById('accEmail').textContent = localStorage.getItem('regEmail') || 'user@example.com';
+                showPage('dashboardPage');
+            } else {
+                alert('❌ Invalid username or password!');
+            }
+        });
+
+        // ================================================================
+        // 4. LOGOUT
+        // ================================================================
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            showPage('loginPage');
+            document.getElementById('loginPassword').value = '';
+        });
+
+        // ================================================================
+        // 5. BACK BUTTONS (navigation)
+        // ================================================================
+        document.getElementById('backFromDashboard').addEventListener('click', function() {
+            showPage('loginPage');
+        });
+
+        document.getElementById('backFromPayment').addEventListener('click', function() {
+            showPage('dashboardPage');
+        });
+
+        document.getElementById('backFromAccount').addEventListener('click', function() {
+            showPage('dashboardPage');
+        });
+
+        // ================================================================
+        // 6. DUMMY PAYMENT & ACCOUNT BUTTONS (from dashboard)
+        // ================================================================
+        document.getElementById('gotoPaymentDummy').addEventListener('click', function() {
+            showPage('paymentPage');
+        });
+
+        document.getElementById('gotoAccountDummy').addEventListener('click', function() {
+            showPage('accountPage');
+        });
+
+        // ================================================================
+        // 7. DELETE ACCOUNT (dummy)
+        // ================================================================
+        document.getElementById('deleteAccountDummy').addEventListener('click', function() {
+            if (confirm('⚠️ Are you sure you want to delete your account?')) {
+                localStorage.removeItem('regUser');
+                localStorage.removeItem('regEmail');
+                localStorage.removeItem('regPass');
+                alert('🗑️ Account deleted!');
+                showPage('registerPage');
+            }
+        });
+
+        // ================================================================
+        // 8. EXTRA: Enter key support
+        // ================================================================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const activePage = document.querySelector('.page.active');
+                if (activePage) {
+                    if (activePage.id === 'registerPage') {
+                        document.getElementById('registerBtn').click();
+                    } else if (activePage.id === 'loginPage') {
+                        document.getElementById('loginBtn').click();
+                    }
+                }
+            }
+        });
+
+        // ================================================================
+        // 9. AUTO-REDIRECT if already logged in? (optional)
+        // ================================================================
+        // Check if user is already logged in? We don't auto-login for security.
+        // But we can pre-fill login if you want.
+        console.log('✅ ACCOUNT FUNDS replica ready!');
+    </script>
+
+</body>
+</html>
